@@ -1,5 +1,4 @@
 #pragma once
-
 #include <common.h>
 #include <spm/effdrv.h>
 
@@ -10,7 +9,6 @@ USING(spm::effdrv::EffEntry)
 // ...
 
 EffEntry * effMapBlockDelEntry(f32 x, f32 y, f32 z, f32 scale, s32 variant);
-
 // ...
 
 CPP_WRAPPER_END()

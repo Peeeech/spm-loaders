@@ -1,14 +1,17 @@
 #include <common.h>
+#include <spm/camdrv.h>
 #include <spm/effdrv.h>
 #include <wii/mtx.h>
 #include <wii/gx.h>
 
 CPP_WRAPPER(spm::eff_gonbaba_breath)
 
+USING(spm::camdrv::CameraId)
 USING(spm::effdrv::EffEntry)
+USING (wii::mtx::Mtx34)
 USING(wii::mtx::Vec3)
 
-typedef struct EffGonbabaBreathWork {
+typedef struct {
     /* 0x00 */ s32 variant;
     /* 0x04 */ Vec3 pos;
 
@@ -27,7 +30,7 @@ typedef struct EffGonbabaBreathWork {
     /* 0x3C */ f32 scale;
 
     /* 0x40 */ f32 alpha_unk; // unsure; sometimes accessed strangely
-    /* 0x44 */ f32 direction;
+    /* 0x44 */ f32 growth_or_spinA;
     /* 0x48 */ s16 delay;
     /* 0x4A */ s16 substate;
 
@@ -35,14 +38,24 @@ typedef struct EffGonbabaBreathWork {
 
     /* 0x50 */ f32 spinAngle;
     /* 0x54 */ f32 spinSpeed;
-} EffGonbabaBreathWork;
+} EffGonbabaBreath;
+SIZE_ASSERT(EffGonbabaBreath, 0x58);
 
-SIZE_ASSERT(EffGonbabaBreathWork, 0x58);
 
-
-void effGonbabaBreathMain(EffEntry* entry);
+void effGonbabaBreathSubInit(EffGonbabaBreath *effWork, u32 i, int variant);
 
 EffEntry * effGonbabaBreathEntry(f32 x, f32 y, f32 z, f32 scale, s32 type, s32 duration);
 
+void effGonbabaBreathMain(EffEntry* eff);
+
+void effGonbabaBreathDisp(CameraId p1, EffEntry *eff);
+
+void effGonbabaBreathSubDelete(EffEntry *p1, int variant);
+
+void effGonbabaBreathGetFront(EffEntry *eff, Vec3 *outVec3);
+
+void effGonbabaBreathGetMtx(EffEntry *eff, Mtx34 *outMtx);
+
+f32 effGonbabaBreathGetSubMtx(EffEntry *eff, int index, Mtx34 *baseMtx, Mtx34 *outMtx);
 
 CPP_WRAPPER_END()

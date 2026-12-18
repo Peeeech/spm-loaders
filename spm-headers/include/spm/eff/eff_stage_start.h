@@ -32,7 +32,8 @@ typedef struct EffStageStartWork
 
     /* 0x34 */ s32 softDeleteState;
 } EffStageStartWork;
-
 SIZE_ASSERT(EffStageStartWork, 0x38);
+
+void effStageStartMain(EffEntry * effEntry);
 
 CPP_WRAPPER_END()
